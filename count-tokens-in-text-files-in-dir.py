@@ -6,6 +6,12 @@ import tiktoken
 
 MODEL = "gpt-4o-mini"  # Change if needed
 
+def get_encoder(model: str):
+    try:
+        return tiktoken.encoding_for_model(model)
+    except KeyError:
+        return tiktoken.get_encoding("o200k_base")
+
 def count_tokens_in_file(path, enc):
     try:
         with open(path, "r", encoding="utf-8") as f:
@@ -24,7 +30,7 @@ def main():
         print(f"Error: {base_dir} is not a directory", file=sys.stderr)
         sys.exit(1)
 
-    enc = tiktoken.encoding_for_model(MODEL)
+    enc = get_encoder(MODEL)
     writer = csv.writer(sys.stdout)
     writer.writerow(["filepath", "token_count"])
 
