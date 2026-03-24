@@ -58,3 +58,27 @@ def test_count_tokens_reads_stdin():
     assert result.returncode == 0
     assert "Tokens:" in result.stdout
     assert "<stdin>" in result.stdout
+
+
+def test_count_tokens_no_approx_words_line():
+    """Output should NOT contain the ~Approx words heuristic."""
+    result = subprocess.run(
+        [PYTHON, os.path.join(REPO_ROOT, "count-tokens.py"),
+         "-f", SAMPLE],
+        capture_output=True, text=True
+    )
+    assert result.returncode == 0
+    assert "Approx words" not in result.stdout
+    assert "0.75" not in result.stdout
+
+
+def test_dir_script_accepts_model_flag():
+    """count-tokens-in-text-files-in-dir.py should accept --model flag."""
+    result = subprocess.run(
+        [PYTHON, os.path.join(REPO_ROOT, "count-tokens-in-text-files-in-dir.py"),
+         os.path.join(REPO_ROOT, "tests", "fixtures"),
+         "--model", "gpt-4o-mini"],
+        capture_output=True, text=True
+    )
+    assert result.returncode == 0
+    assert "filepath" in result.stdout.lower()  # CSV header
