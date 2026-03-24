@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+import argparse
 import os
 import sys
 import csv
 import tiktoken
 
-MODEL = "gpt-4o-mini"  # Change if needed
+DEFAULT_MODEL = "gpt-4o-mini"
 
 def get_encoder(model: str):
     try:
@@ -21,20 +22,21 @@ def count_tokens_in_file(path, enc):
         return None  # Skip unreadable files
 
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: python count-tokens-dir.py <directory>", file=sys.stderr)
+    ap = argparse.ArgumentParser(description="Count tokens in text files in a directory.")
+    ap.add_argument("directory", help="Directory to walk")
+    ap.add_argument("--model", "-m", default=DEFAULT_MODEL,
+                    help="Model name for tokenization")
+    args = ap.parse_args()
+
+    if not os.path.isdir(args.directory):
+        print(f"Error: {args.directory} is not a directory", file=sys.stderr)
         sys.exit(1)
 
-    base_dir = sys.argv[1]
-    if not os.path.isdir(base_dir):
-        print(f"Error: {base_dir} is not a directory", file=sys.stderr)
-        sys.exit(1)
-
-    enc = get_encoder(MODEL)
+    enc = get_encoder(args.model)
     writer = csv.writer(sys.stdout)
     writer.writerow(["filepath", "token_count"])
 
-    for root, _, files in os.walk(base_dir):
+    for root, _, files in os.walk(args.directory):
         for name in files:
             path = os.path.join(root, name)
             count = count_tokens_in_file(path, enc)

@@ -47,9 +47,6 @@ def main():
     # Simple whitespace-based word count (good enough for a sanity check)
     word_count = len(text.split())
 
-    # Approx words from tokens (very rough heuristic ~0.75 words/token for English prose)
-    approx_words_from_tokens = round(token_count * 0.75)
-
     # Ratios to eyeball weird tokenizer results
     tokens_per_word = (token_count / word_count) if word_count else float("inf")
     chars_per_token = (char_count / token_count) if token_count else float("inf")
@@ -59,7 +56,6 @@ def main():
     print(f"Characters: {char_count}")
     print(f"Words (whitespace split): {word_count}")
     print(f"Tokens: {token_count}")
-    print(f"~Approx words from tokens (0.75×): {approx_words_from_tokens}")
     print(f"Tokens/word: {tokens_per_word:.3f}")
     print(f"Chars/token: {chars_per_token:.3f}")
 
