@@ -15,11 +15,7 @@ def get_encoder(model: str):
     try:
         return tiktoken.encoding_for_model(model)
     except KeyError:
-        # Prefer larger vocab fallback first, then general fallback
-        try:
-            return tiktoken.get_encoding("o200k_base")
-        except KeyError:
-            return tiktoken.get_encoding("cl100k_base")
+        return tiktoken.get_encoding("o200k_base")
 
 def extract_text(path: pathlib.Path):
     # Prefer PyMuPDF; fall back to pypdf

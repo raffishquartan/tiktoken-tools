@@ -10,8 +10,7 @@ def get_encoder(model: str):
     try:
         return tiktoken.encoding_for_model(model)
     except KeyError:
-        # Fallback when model name isn't known to tiktoken
-        return tiktoken.get_encoding("cl100k_base")
+        return tiktoken.get_encoding("o200k_base")
 
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a text file.")
