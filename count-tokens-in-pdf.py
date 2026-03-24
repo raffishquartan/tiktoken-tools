@@ -18,22 +18,32 @@ def get_encoder(model: str):
         return tiktoken.get_encoding("o200k_base")
 
 def extract_text(path: pathlib.Path):
-    # Prefer PyMuPDF; fall back to pypdf
     try:
         import fitz  # PyMuPDF
-        text_pages = []
-        with fitz.open(str(path)) as doc:
-            for page in doc:
-                text_pages.append(page.get_text("text"))
-        return text_pages
-    except Exception:
+    except ImportError:
+        fitz = None
+
+    if fitz is not None:
         try:
-            from pypdf import PdfReader
-            reader = PdfReader(str(path))
-            return [p.extract_text() or "" for p in reader.pages]
+            text_pages = []
+            with fitz.open(str(path)) as doc:
+                for page in doc:
+                    text_pages.append(page.get_text("text"))
+            return text_pages
         except Exception as e:
-            print(f"Error: cannot extract text from '{path}': {e}", file=sys.stderr)
-            sys.exit(1)
+            print(f"Warning: PyMuPDF failed on '{path}': {e}. Trying pypdf...",
+                  file=sys.stderr)
+
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(str(path))
+        return [p.extract_text() or "" for p in reader.pages]
+    except ImportError:
+        print("Error: neither PyMuPDF nor pypdf is installed", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f"Error: cannot extract text from '{path}': {e}", file=sys.stderr)
+        sys.exit(1)
 
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a PDF file.")
@@ -74,7 +84,6 @@ def main():
         })
 
     # Overall ratios
-    approx_words_from_tokens = round(total_tokens * 0.75)
     tokens_per_word = (total_tokens / total_words) if total_words else float("inf")
     chars_per_token = (total_chars / total_tokens) if total_tokens else float("inf")
 
@@ -84,7 +93,6 @@ def main():
     print(f"Characters: {total_chars}")
     print(f"Words (whitespace split): {total_words}")
     print(f"Tokens: {total_tokens}")
-    print(f"~Approx words from tokens (0.75×): {approx_words_from_tokens}")
     print(f"Tokens/word: {tokens_per_word:.3f}")
     print(f"Chars/token: {chars_per_token:.3f}")
 
