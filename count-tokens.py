@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import pathlib
 import sys
 
 import tiktoken
@@ -14,18 +15,29 @@ def get_encoder(model: str):
 
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a text file.")
-    ap.add_argument("--file", "-f", help="Path to text file")
+    ap.add_argument("--file", "-f", default=None, help="Path to text file (use '-' for stdin)")
     ap.add_argument("--model", "-m", default=DEFAULT_MODEL, help="Model name for tokenization")
     args = ap.parse_args()
 
     enc = get_encoder(args.model)
 
-    try:
-        with open(args.file, "r", encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError as e:
-        print(f"Error: cannot read file '{args.file}': {e}", file=sys.stderr)
-        sys.exit(1)
+    if args.file is None:
+        ap.error("No input: provide --file or pipe text to stdin with -f -")
+    elif args.file == "-":
+        text = sys.stdin.read()
+        source = "<stdin>"
+    else:
+        file_path = pathlib.Path(args.file)
+        if not file_path.exists():
+            print(f"Error: file '{file_path}' not found", file=sys.stderr)
+            sys.exit(1)
+        try:
+            with open(file_path, "r", encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError as e:
+            print(f"Error: cannot read file '{file_path}': {e}", file=sys.stderr)
+            sys.exit(1)
+        source = str(args.file)
 
     tokens = enc.encode(text)
     token_count = len(tokens)
@@ -42,7 +54,7 @@ def main():
     tokens_per_word = (token_count / word_count) if word_count else float("inf")
     chars_per_token = (char_count / token_count) if token_count else float("inf")
 
-    print(f"File: {args.file}")
+    print(f"File: {source}")
     print(f"Model (for tokenization): {args.model}")
     print(f"Characters: {char_count}")
     print(f"Words (whitespace split): {word_count}")
