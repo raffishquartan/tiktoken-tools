@@ -25,3 +25,36 @@ def test_count_tokens_uses_o200k_base_for_unknown_model():
     )
     assert result.returncode == 0
     assert f"Tokens: {expected}" in result.stdout
+
+
+def test_count_tokens_no_input_shows_error():
+    """Should error when no file and no piped stdin."""
+    result = subprocess.run(
+        [PYTHON, os.path.join(REPO_ROOT, "count-tokens.py")],
+        capture_output=True, text=True,
+        stdin=subprocess.DEVNULL
+    )
+    assert result.returncode != 0
+
+
+def test_count_tokens_nonexistent_file_shows_not_found():
+    """Should show 'not found' for nonexistent file."""
+    result = subprocess.run(
+        [PYTHON, os.path.join(REPO_ROOT, "count-tokens.py"),
+         "-f", "/tmp/nonexistent_file_abc123.txt"],
+        capture_output=True, text=True
+    )
+    assert result.returncode != 0
+    assert "not found" in result.stderr.lower()
+
+
+def test_count_tokens_reads_stdin():
+    """Should read from stdin when --file is '-'."""
+    result = subprocess.run(
+        [PYTHON, os.path.join(REPO_ROOT, "count-tokens.py"), "-f", "-"],
+        input="Hello world this is a test",
+        capture_output=True, text=True
+    )
+    assert result.returncode == 0
+    assert "Tokens:" in result.stdout
+    assert "<stdin>" in result.stdout
