@@ -118,6 +118,44 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Claude Code integration
+
+tiktoken-tools includes Claude Code skills that let Claude proactively monitor and manage token usage during sessions. These tools are designed for both manual CLI use and agentic use by Claude Code.
+
+### End-to-end setup
+
+```bash
+# 1. Clone and install the CLI tools
+git clone https://github.com/raffishquartan/tiktoken-tools.git
+cd tiktoken-tools
+pipx install .
+
+# 2. Install the Claude Code skills
+cp -r claude-skills/skill-definitions/count-tokens ~/.claude/skills/
+cp -r claude-skills/skill-definitions/estimate-session-tokens ~/.claude/skills/
+cp -r claude-skills/skill-definitions/estimate-api-cost ~/.claude/skills/
+cp -r claude-skills/skill-definitions/token-budget ~/.claude/skills/
+
+# 3. Add token awareness to your CLAUDE.md
+```
+
+Add this paragraph to your `~/.claude/CLAUDE.md`, then sync to your claude-code-skills repository if you maintain one:
+
+```markdown
+# Token awareness
+
+Use the tiktoken-tools skills (count-tokens, estimate-session-tokens, estimate-api-cost,
+token-budget) proactively to monitor and manage token usage. Before reading large files,
+check their token count with /count-tokens. When the session has been running for a while,
+use /estimate-session-tokens to check context usage and warn if approaching limits. When
+the user is planning API calls or batch processing, use /estimate-api-cost and /token-budget
+to help them understand costs and capacity. Always present token counts concisely and suggest
+ways to reduce token usage when files are large (e.g. converting xlsx to CSV, using low-detail
+mode for images, extracting relevant pages from PDFs).
+```
+
+For full skill installation details, see [claude-skills/README.md](claude-skills/README.md).
+
 ## Dependencies
 
 - [tiktoken](https://github.com/openai/tiktoken) - text tokenization
