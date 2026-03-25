@@ -70,15 +70,21 @@ def test_count_tokens_csv():
     assert "tokens" in result
 
 
-def test_pdf_auto_detect_text():
-    """Text PDF should be detected as text-extractable."""
-    from tiktoken_tools.dispatcher import classify_pdf
+def test_pdf_classify_pages_text():
+    """Text PDF should have all pages classified as 'text'."""
+    from tiktoken_tools.pdf import classify_pages
     pdf = os.path.join(FIXTURES, "sample.pdf")
-    assert classify_pdf(pdf) == "text"
+    result = classify_pages(pdf)
+    assert len(result) >= 1
+    for entry in result:
+        assert entry["method"] == "text"
 
 
-def test_pdf_auto_detect_scanned():
-    """Scanned PDF should be detected as image-based."""
-    from tiktoken_tools.dispatcher import classify_pdf
+def test_pdf_classify_pages_scanned():
+    """Scanned PDF should have all pages classified as 'image'."""
+    from tiktoken_tools.pdf import classify_pages
     pdf = os.path.join(FIXTURES, "sample-scanned.pdf")
-    assert classify_pdf(pdf) == "image"
+    result = classify_pages(pdf)
+    assert len(result) >= 1
+    for entry in result:
+        assert entry["method"] == "image"

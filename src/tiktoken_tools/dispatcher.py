@@ -28,18 +28,6 @@ def detect_file_type(filepath: str) -> str:
     return EXTENSION_MAP.get(ext, "text")
 
 
-def classify_pdf(filepath: str, chars_per_page_threshold: int = 50) -> str:
-    """Determine if a PDF is text-extractable or image-based."""
-    from .pdf import extract_text
-    import pathlib
-    pages = extract_text(pathlib.Path(filepath))
-    if not pages:
-        return "image"
-    total_chars = sum(len(p) for p in pages)
-    avg_chars = total_chars / len(pages) if pages else 0
-    return "text" if avg_chars >= chars_per_page_threshold else "image"
-
-
 def count_tokens(filepath: str, model: str = DEFAULT_MODEL,
                  provider: str = None, detail: str = "high") -> dict:
     """Count tokens in any supported file type."""
@@ -49,14 +37,9 @@ def count_tokens(filepath: str, model: str = DEFAULT_MODEL,
         from .text import count_text_file_tokens
         return count_text_file_tokens(filepath, model)
     elif file_type == "pdf":
-        pdf_type = classify_pdf(filepath)
-        if pdf_type == "text":
-            from .pdf import count_pdf_tokens
-            return count_pdf_tokens(filepath, model)
-        else:
-            from .image_pdf import count_image_pdf_tokens
-            return count_image_pdf_tokens(filepath, provider=provider,
-                                          detail=detail)
+        from .pdf import count_mixed_pdf_tokens
+        return count_mixed_pdf_tokens(filepath, model, provider=provider,
+                                      detail=detail)
     elif file_type == "image":
         from .image import image_file_tokens
         return image_file_tokens(filepath, provider=provider, detail=detail)
