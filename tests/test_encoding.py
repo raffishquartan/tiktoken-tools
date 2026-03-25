@@ -82,3 +82,27 @@ def test_dir_script_accepts_model_flag():
     )
     assert result.returncode == 0
     assert "filepath" in result.stdout.lower()  # CSV header
+
+
+# --- Library module tests ---
+
+def test_lib_get_encoder_known_model():
+    """Known model should return its specific encoding."""
+    from tiktoken_tools.encoding import get_encoder
+    enc = get_encoder("gpt-4o-mini")
+    assert enc.name == "o200k_base"
+
+
+def test_lib_get_encoder_unknown_model():
+    """Unknown model should fall back to o200k_base."""
+    from tiktoken_tools.encoding import get_encoder
+    enc = get_encoder("nonexistent-model-xyz")
+    assert enc.name == "o200k_base"
+
+
+def test_lib_get_encoder_default():
+    """Default model should be gpt-4o-mini."""
+    from tiktoken_tools.encoding import get_encoder, DEFAULT_MODEL
+    assert DEFAULT_MODEL == "gpt-4o-mini"
+    enc = get_encoder()
+    assert enc is not None
