@@ -38,9 +38,9 @@ def main():
                     help="Model name for tokenization")
     args = ap.parse_args()
 
-    if args.file is None or args.file == "-":
-        if args.file is None and sys.stdin.isatty():
-            ap.error("No input: provide --file or pipe text to stdin")
+    if args.file is None:
+        ap.error("No input: provide --file or pipe text to stdin with -f -")
+    elif args.file == "-":
         text = sys.stdin.read()
         source = "<stdin>"
     else:
