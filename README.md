@@ -1,6 +1,10 @@
 # tiktoken-tools
 
-Token counting CLI tools for text, PDF, images, xlsx, CSV, and docx files. Uses [tiktoken](https://github.com/openai/tiktoken) for text tokenization and provider-specific formulas for image token estimation.
+A set of command-line tools for estimating how many tokens a file will consume when sent to an LLM API. Useful for cost estimation, context window planning, and pre-processing workflows.
+
+Supports text files, PDFs (both text-extractable and scanned), images, Excel spreadsheets, CSVs, and Word documents (including embedded images). Text tokenization uses OpenAI's [tiktoken](https://github.com/openai/tiktoken) library with the `o200k_base` encoding (GPT-4o family). Image token costs are calculated using the published formulas for OpenAI and Anthropic APIs.
+
+Install with `pipx install git+https://github.com/raffishquartan/tiktoken-tools.git`, then run `count-tokens -f <file>` on any supported file type.
 
 ## Supported file types
 
