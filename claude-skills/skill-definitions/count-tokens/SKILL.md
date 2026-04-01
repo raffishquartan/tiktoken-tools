@@ -21,6 +21,13 @@ pipx install git+https://github.com/raffishquartan/tiktoken-tools.git
 # Auto-detect file type (recommended)
 count-tokens -f <path>
 
+# Directory - recursively counts all files, outputs CSV to stdout
+count-tokens -f <directory>
+count-tokens -f <directory> > token-counts.csv
+
+# Stdin
+echo "hello world" | count-tokens -f -
+
 # Type-specific commands for more options
 count-text-tokens -f <path>           # text files, supports stdin via -f -
 count-pdf-tokens -f <path>            # text PDFs with per-page stats
@@ -45,6 +52,7 @@ Present results concisely:
 - **Image:** "photo.png (1920x1080): 1,105 tokens (OpenAI) / 2,765 tokens (Anthropic). Using higher: 2,765."
 - **PDF:** "report.pdf: 12,450 tokens across 23 pages. Largest page: p.7 (1,203 tokens)."
 - **DOCX:** "proposal.docx: 8,340 tokens (6,120 text + 2,220 image from 3 embedded images)."
+- **Directory:** Present the CSV output as a table. Summarise total tokens across all files.
 
 ## Related skills
 
