@@ -48,6 +48,13 @@ pip install -e ".[dev]"
 count-tokens -f document.pdf
 count-tokens -f photo.png
 count-tokens -f data.xlsx
+
+# Directory - recursively counts all files and outputs CSV to stdout
+count-tokens -f ./my-project/
+count-tokens -f ./my-project/ > token-counts.csv
+
+# Stdin
+echo "hello world" | count-tokens -f -
 ```
 
 ### Type-specific commands
@@ -82,7 +89,7 @@ count-docx-tokens -f report.docx --provider anthropic
 
 | Flag | Description | Applies to |
 |------|-------------|------------|
-| `-f, --file` | Path to input file | All |
+| `-f, --file` | Path to file, directory, or `-` for stdin | All |
 | `-m, --model` | Model for tiktoken encoding (default: gpt-4o-mini) | Text-based types |
 | `-p, --provider` | `openai` or `anthropic` (default: highest count) | Image-based types |
 | `-d, --detail` | OpenAI detail level: `low` or `high` (default: high) | Image-based types |
