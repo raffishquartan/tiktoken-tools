@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+# Licensed for personal use only.
+
 """Helper script to create the mixed PDF fixture. Run once:
     python tests/create_mixed_fixture.py
 """
