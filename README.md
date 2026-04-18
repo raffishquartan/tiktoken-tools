@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 raffishquartan. All rights reserved.
+Licensed for personal use only.
+-->
+
 # tiktoken-tools
 
 A set of command-line tools for estimating how many tokens a file will consume when sent to an LLM API. Useful for cost estimation, context window planning, and pre-processing workflows.
