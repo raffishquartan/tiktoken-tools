@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 raffishquartan. All rights reserved.
+Licensed for personal use only.
+-->
+
 # LLM API Pricing Table
 
 Last updated: 2025-03. Verify current pricing at provider websites before quoting for production cost planning.

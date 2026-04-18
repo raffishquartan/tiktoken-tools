@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 raffishquartan. All rights reserved.
+Licensed for personal use only.
+-->
+
 # tiktoken-tools Claude Code Skills
 
 Four Claude Code skills for token counting, cost estimation, and context window management. These skills wrap the [tiktoken-tools](https://github.com/raffishquartan/tiktoken-tools) CLI suite.
