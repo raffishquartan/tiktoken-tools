@@ -1,3 +1,6 @@
+# Copyright (c) 2025-2026 raffishquartan. All rights reserved.
+# Licensed for personal use only.
+
 venv/
 __pycache__/
 *.pyc

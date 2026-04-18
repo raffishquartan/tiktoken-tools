@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 raffishquartan. All rights reserved.
+# Licensed for personal use only.
+
 dir1="$1"
 dir2="$2"
 
