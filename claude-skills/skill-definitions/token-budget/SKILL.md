@@ -1,13 +1,13 @@
-<!--
-Copyright (c) 2026 Chris Fogelberg. All rights reserved.
-Licensed for personal use only.
--->
-
 ---
 name: token-budget
 description: |
   Check whether files will fit in a context window and plan token budgets. Use when the user asks "will this fit in context", "can I send all these files", "token budget", "how much room do I have". Also use proactively when the user is about to read or process multiple large files.
 ---
+
+<!--
+Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+Licensed for personal use only.
+-->
 
 # token-budget
 

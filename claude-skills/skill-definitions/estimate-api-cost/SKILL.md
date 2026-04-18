@@ -1,13 +1,13 @@
-<!--
-Copyright (c) 2026 Chris Fogelberg. All rights reserved.
-Licensed for personal use only.
--->
-
 ---
 name: estimate-api-cost
 description: |
   Estimate the API cost of sending a file to an LLM. Counts tokens via tiktoken-tools and applies per-million-token input/output pricing for Anthropic (Opus, Sonnet, Haiku) and OpenAI (GPT-4o, GPT-4o-mini) models, producing a comparison table. Use when the user asks "how much would it cost to send this", "estimate cost", "API cost for this file", or when comparing costs between providers. Also use proactively when the user is about to send very large files or plan batch processing.
 ---
+
+<!--
+Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+Licensed for personal use only.
+-->
 
 # estimate-api-cost
 

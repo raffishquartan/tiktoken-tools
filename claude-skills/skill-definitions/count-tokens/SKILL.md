@@ -1,13 +1,13 @@
-<!--
-Copyright (c) 2026 Chris Fogelberg. All rights reserved.
-Licensed for personal use only.
--->
-
 ---
 name: count-tokens
 description: |
   Count tokens in any file type (text, PDF, image, xlsx, csv, docx) using tiktoken-tools. Use when the user asks "how many tokens is this file", "count tokens in X", "token count for X", or before sending large files to an API. Also use proactively when the user is about to consume significant context with a large file.
 ---
+
+<!--
+Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+Licensed for personal use only.
+-->
 
 # count-tokens
 

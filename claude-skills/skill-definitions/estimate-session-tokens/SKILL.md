@@ -1,13 +1,13 @@
-<!--
-Copyright (c) 2026 Chris Fogelberg. All rights reserved.
-Licensed for personal use only.
--->
-
 ---
 name: estimate-session-tokens
 description: |
   Estimate how many tokens have been consumed in the current Claude Code session. Use when the user asks "how many tokens have I used", "session token count", "how much context is left", "am I running low on context". Also use proactively when the conversation has been running long or context compression has been mentioned.
 ---
+
+<!--
+Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+Licensed for personal use only.
+-->
 
 # estimate-session-tokens
 
