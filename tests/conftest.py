@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Chris Fogelberg. All rights reserved.
+# Licensed for personal use only.
+
 import os
 
 REPO_ROOT = os.path.dirname(os.path.dirname(__file__))
