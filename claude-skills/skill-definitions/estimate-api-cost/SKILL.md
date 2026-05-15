@@ -65,4 +65,4 @@ Batch API pricing is ~50% cheaper. Prompt caching reduces repeated prefix costs.
 
 ## Related skills
 
-count-tokens, estimate-session-tokens, token-budget
+count-file-tokens, estimate-session-tokens, check-token-fit-for-session

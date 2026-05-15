@@ -1,5 +1,5 @@
 ---
-name: count-tokens
+name: count-file-tokens
 description: |
   Count tokens in any file type (text, PDF, image, xlsx, csv, docx) using tiktoken-tools. Use when the user asks "how many tokens is this file", "count tokens in X", "token count for X", or before sending large files to an API. Also use proactively when the user is about to consume significant context with a large file.
 ---
@@ -9,7 +9,7 @@ Copyright (c) 2026 raffishquartan. All rights reserved.
 Licensed for personal use only.
 -->
 
-# count-tokens
+# count-file-tokens
 
 Count tokens in any supported file type using tiktoken-tools.
 
@@ -61,4 +61,4 @@ Present results concisely:
 
 ## Related skills
 
-estimate-session-tokens, estimate-api-cost, token-budget
+estimate-session-tokens, estimate-api-cost, check-token-fit-for-session

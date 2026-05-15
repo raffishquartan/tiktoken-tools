@@ -1,5 +1,5 @@
 ---
-name: token-budget
+name: check-token-fit-for-session
 description: |
   Check whether files will fit in a context window and plan token budgets. Use when the user asks "will this fit in context", "can I send all these files", "token budget", "how much room do I have". Also use proactively when the user is about to read or process multiple large files.
 ---
@@ -9,7 +9,7 @@ Copyright (c) 2026 raffishquartan. All rights reserved.
 Licensed for personal use only.
 -->
 
-# token-budget
+# check-token-fit-for-session
 
 Check file sizes against context window limits.
 
@@ -62,4 +62,4 @@ Total: 21,755 of 160,000 recommended max (14%). Fits comfortably."
 
 ## Related skills
 
-count-tokens, estimate-session-tokens, estimate-api-cost
+count-file-tokens, estimate-session-tokens, estimate-api-cost
