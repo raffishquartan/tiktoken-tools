@@ -130,6 +130,8 @@ The generic `count-tokens` command auto-detects whether a PDF contains extractab
 
 ## Development
 
+To fork, develop, or contribute:
+
 ```bash
 git clone https://github.com/raffishquartan/tiktoken-tools.git
 cd tiktoken-tools
