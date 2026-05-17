@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import csv
@@ -8,7 +7,6 @@ import pathlib
 import sys
 
 from .encoding import get_encoder, DEFAULT_MODEL
-
 
 def count_text_tokens(text: str, model: str = DEFAULT_MODEL) -> dict:
     enc = get_encoder(model)
@@ -24,14 +22,12 @@ def count_text_tokens(text: str, model: str = DEFAULT_MODEL) -> dict:
         "chars_per_token": (char_count / token_count) if token_count else 0,
     }
 
-
 def count_text_file_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     with open(filepath, "r", encoding="utf-8") as fh:
         text = fh.read()
     result = count_text_tokens(text, model)
     result["source"] = filepath
     return result
-
 
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a text file.")
@@ -64,7 +60,6 @@ def main():
     print(f"Tokens/word: {result['tokens_per_word']:.3f}")
     print(f"Chars/token: {result['chars_per_token']:.3f}")
 
-
 def dir_main():
     ap = argparse.ArgumentParser(
         description="Count tokens in text files in a directory.")
@@ -91,7 +86,6 @@ def dir_main():
                 writer.writerow([path, count])
             except Exception:
                 pass  # Skip unreadable files
-
 
 if __name__ == "__main__":
     main()

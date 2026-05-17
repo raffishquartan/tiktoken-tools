@@ -1,11 +1,9 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import sys
 
 from .image import image_tokens
-
 
 def count_image_pdf_tokens(filepath: str, provider: str = None,
                            detail: str = "high", dpi: int = 150) -> dict:
@@ -35,7 +33,6 @@ def count_image_pdf_tokens(filepath: str, provider: str = None,
         "source": filepath,
     }
 
-
 def main():
     ap = argparse.ArgumentParser(
         description="Count tokens for a scanned/image PDF.")
@@ -55,7 +52,6 @@ def main():
     for ps in result["page_stats"]:
         print(f"  Page {ps['page']}: {ps['width']}x{ps['height']} -> "
               f"{ps['tokens']} tokens ({ps['provider']})")
-
 
 if __name__ == "__main__":
     main()

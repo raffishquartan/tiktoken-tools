@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 # Install tiktoken-tools: dev virtualenv + pipx CLI + Claude Code skills.
 # Idempotent - safe to re-run.

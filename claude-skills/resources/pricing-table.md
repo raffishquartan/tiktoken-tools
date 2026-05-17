@@ -1,6 +1,5 @@
 <!--
-Copyright (c) 2026 raffishquartan. All rights reserved.
-Licensed for personal use only.
+Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 -->
 
 # LLM API Pricing Table

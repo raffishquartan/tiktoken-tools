@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 """Tests for per-page PDF classification and mixed PDF token counting."""
 import os
@@ -9,7 +8,6 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 from conftest import FIXTURES
-
 
 @pytest.fixture(scope="module")
 def mixed_pdf_path():
@@ -38,7 +36,6 @@ def mixed_pdf_path():
     yield path
     # cleanup not needed - fixture dir is tracked
 
-
 # --- classify_pages tests ---
 
 def test_classify_pages_returns_list(mixed_pdf_path):
@@ -48,7 +45,6 @@ def test_classify_pages_returns_list(mixed_pdf_path):
     assert isinstance(result, list)
     assert len(result) == 2
 
-
 def test_classify_pages_text_page(mixed_pdf_path):
     """First page (text) should be classified as 'text'."""
     from tiktoken_tools.pdf import classify_pages
@@ -56,14 +52,12 @@ def test_classify_pages_text_page(mixed_pdf_path):
     assert result[0]["page"] == 1
     assert result[0]["method"] == "text"
 
-
 def test_classify_pages_image_page(mixed_pdf_path):
     """Second page (blank/scanned) should be classified as 'image'."""
     from tiktoken_tools.pdf import classify_pages
     result = classify_pages(mixed_pdf_path)
     assert result[1]["page"] == 2
     assert result[1]["method"] == "image"
-
 
 def test_classify_pages_all_text():
     """A text-only PDF should have all pages classified as 'text'."""
@@ -74,7 +68,6 @@ def test_classify_pages_all_text():
     for entry in result:
         assert entry["method"] == "text"
 
-
 def test_classify_pages_all_image():
     """A scanned PDF should have all pages classified as 'image'."""
     from tiktoken_tools.pdf import classify_pages
@@ -83,7 +76,6 @@ def test_classify_pages_all_image():
     assert len(result) >= 1
     for entry in result:
         assert entry["method"] == "image"
-
 
 # --- count_mixed_pdf_tokens tests ---
 
@@ -100,7 +92,6 @@ def test_count_mixed_pdf_tokens_returns_expected_keys(mixed_pdf_path):
     assert "page_stats" in result
     assert "source" in result
 
-
 def test_count_mixed_pdf_tokens_page_counts(mixed_pdf_path):
     """Mixed PDF should report 1 text page and 1 image page."""
     from tiktoken_tools.pdf import count_mixed_pdf_tokens
@@ -108,7 +99,6 @@ def test_count_mixed_pdf_tokens_page_counts(mixed_pdf_path):
     assert result["pages"] == 2
     assert result["text_pages"] == 1
     assert result["image_pages"] == 1
-
 
 def test_count_mixed_pdf_tokens_text_page_has_text_tokens(mixed_pdf_path):
     """Text page should have text token count > 0."""
@@ -119,7 +109,6 @@ def test_count_mixed_pdf_tokens_text_page_has_text_tokens(mixed_pdf_path):
     assert text_stats[0]["tokens"] > 0
     assert "chars" in text_stats[0]
     assert "words" in text_stats[0]
-
 
 def test_count_mixed_pdf_tokens_image_page_has_image_tokens(mixed_pdf_path):
     """Image page should have image token count > 0."""
@@ -132,7 +121,6 @@ def test_count_mixed_pdf_tokens_image_page_has_image_tokens(mixed_pdf_path):
     assert "height" in image_stats[0]
     assert "provider" in image_stats[0]
 
-
 def test_count_mixed_pdf_tokens_totals(mixed_pdf_path):
     """Total tokens should equal text_tokens + image_tokens."""
     from tiktoken_tools.pdf import count_mixed_pdf_tokens
@@ -141,14 +129,12 @@ def test_count_mixed_pdf_tokens_totals(mixed_pdf_path):
     assert result["text_tokens"] > 0
     assert result["image_tokens"] > 0
 
-
 def test_count_mixed_pdf_tokens_method_field(mixed_pdf_path):
     """Each page_stat entry should have a 'method' field."""
     from tiktoken_tools.pdf import count_mixed_pdf_tokens
     result = count_mixed_pdf_tokens(mixed_pdf_path)
     for ps in result["page_stats"]:
         assert ps["method"] in ("text", "image")
-
 
 # --- dispatcher integration tests ---
 
@@ -162,7 +148,6 @@ def test_dispatcher_count_tokens_mixed_pdf(mixed_pdf_path):
     assert result["text_pages"] == 1
     assert result["image_pages"] == 1
 
-
 def test_dispatcher_count_tokens_text_pdf():
     """count_tokens on a text PDF should still work via mixed path."""
     from tiktoken_tools.dispatcher import count_tokens
@@ -171,7 +156,6 @@ def test_dispatcher_count_tokens_text_pdf():
     assert "total_tokens" in result
     assert result["total_tokens"] > 0
     assert "page_stats" in result
-
 
 def test_dispatcher_count_tokens_scanned_pdf():
     """count_tokens on a scanned PDF should still work via mixed path."""

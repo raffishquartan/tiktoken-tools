@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import io
@@ -7,7 +6,6 @@ import sys
 
 from .encoding import get_encoder, DEFAULT_MODEL
 from .image import image_tokens
-
 
 def _extract_images(doc) -> list:
     """Extract images with their native pixel dimensions from a docx."""
@@ -21,7 +19,6 @@ def _extract_images(doc) -> list:
             img.close()
     return images
 
-
 def _extract_text(doc) -> str:
     """Extract all text from paragraphs and tables."""
     texts = []
@@ -32,7 +29,6 @@ def _extract_text(doc) -> str:
             for cell in row.cells:
                 texts.append(cell.text)
     return "\n".join(texts)
-
 
 def count_docx_tokens(filepath: str, model: str = DEFAULT_MODEL,
                       provider: str = None, detail: str = "high") -> dict:
@@ -68,7 +64,6 @@ def count_docx_tokens(filepath: str, model: str = DEFAULT_MODEL,
         "source": filepath,
     }
 
-
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a docx file.")
     ap.add_argument("--file", "-f", required=True, help="Path to docx file")
@@ -89,7 +84,6 @@ def main():
     for i, img in enumerate(result["images"], 1):
         print(f"  Image {i}: {img['width']}x{img['height']} -> "
               f"{img['tokens']} tokens ({img['provider']})")
-
 
 if __name__ == "__main__":
     main()

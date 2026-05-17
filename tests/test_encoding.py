@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import subprocess
 import os
@@ -11,12 +10,10 @@ from conftest import REPO_ROOT, PYTHON, FIXTURES
 
 SAMPLE = os.path.join(FIXTURES, "sample.txt")
 
-
 def _get_expected_token_count(encoding_name, filepath):
     enc = tiktoken.get_encoding(encoding_name)
     with open(filepath) as f:
         return len(enc.encode(f.read()))
-
 
 def test_count_tokens_uses_o200k_base_for_unknown_model():
     """When given an unknown model, should fall back to o200k_base."""
@@ -29,7 +26,6 @@ def test_count_tokens_uses_o200k_base_for_unknown_model():
     assert result.returncode == 0
     assert f"Tokens: {expected}" in result.stdout
 
-
 def test_count_tokens_no_input_shows_error():
     """Should error when no file and no piped stdin."""
     result = subprocess.run(
@@ -38,7 +34,6 @@ def test_count_tokens_no_input_shows_error():
         stdin=subprocess.DEVNULL
     )
     assert result.returncode != 0
-
 
 def test_count_tokens_nonexistent_file_shows_not_found():
     """Should show 'not found' for nonexistent file."""
@@ -49,7 +44,6 @@ def test_count_tokens_nonexistent_file_shows_not_found():
     )
     assert result.returncode != 0
     assert "not found" in result.stderr.lower()
-
 
 def test_count_tokens_reads_stdin():
     """Should read from stdin when --file is '-'."""
@@ -62,7 +56,6 @@ def test_count_tokens_reads_stdin():
     assert "Tokens:" in result.stdout
     assert "<stdin>" in result.stdout
 
-
 def test_count_tokens_no_approx_words_line():
     """Output should NOT contain the ~Approx words heuristic."""
     result = subprocess.run(
@@ -73,7 +66,6 @@ def test_count_tokens_no_approx_words_line():
     assert result.returncode == 0
     assert "Approx words" not in result.stdout
     assert "0.75" not in result.stdout
-
 
 def test_dir_script_accepts_model_flag():
     """count-tokens-in-text-files-in-dir.py should accept --model flag."""
@@ -86,7 +78,6 @@ def test_dir_script_accepts_model_flag():
     assert result.returncode == 0
     assert "filepath" in result.stdout.lower()  # CSV header
 
-
 # --- Library module tests ---
 
 def test_lib_get_encoder_known_model():
@@ -95,13 +86,11 @@ def test_lib_get_encoder_known_model():
     enc = get_encoder("gpt-4o-mini")
     assert enc.name == "o200k_base"
 
-
 def test_lib_get_encoder_unknown_model():
     """Unknown model should fall back to o200k_base."""
     from tiktoken_tools.encoding import get_encoder
     enc = get_encoder("nonexistent-model-xyz")
     assert enc.name == "o200k_base"
-
 
 def test_lib_get_encoder_default():
     """Default model should be gpt-4o-mini."""

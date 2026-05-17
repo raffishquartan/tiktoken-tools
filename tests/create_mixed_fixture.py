@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 """Helper script to create the mixed PDF fixture. Run once:
     python tests/create_mixed_fixture.py

@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 [build-system]
 requires = ["setuptools>=68.0"]
@@ -9,6 +8,8 @@ build-backend = "setuptools.build_meta"
 name = "tiktoken-tools"
 version = "0.1.0"
 description = "Token counting tools for text, PDF, images, xlsx, csv, and docx files"
+license = {text = "MIT"}
+authors = [{name = "raffishquartan"}]
 requires-python = ">=3.10"
 dependencies = [
     "tiktoken>=0.7",
