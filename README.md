@@ -6,9 +6,13 @@ Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 A set of command-line tools for estimating how many tokens a file will consume when sent to an LLM API. Useful for cost estimation, context window planning, and pre-processing workflows.
 
-Supports text files, PDFs (both text-extractable and scanned), images, Excel spreadsheets, CSVs, and Word documents (including embedded images). Text tokenization uses OpenAI's [tiktoken](https://github.com/openai/tiktoken) library with the `o200k_base` encoding (GPT-4o family). Image token costs are calculated using the published formulas for OpenAI and Anthropic APIs.
+## Why this exists
 
-Install with `pipx install git+https://github.com/raffishquartan/tiktoken-tools.git`, then run `count-tokens -f <file>` on any supported file type.
+The primary use case is **token-free assessment of document token costs** - whether you're checking a single file or scanning tens of thousands. This makes it practical to build pre-processing pipelines that gate on token budgets before paying API costs, without making any API calls at all.
+
+I use tiktoken-tools extensively in my own Claude Code workflow. The included skills are integrated into many of my personal automation scripts to drive efficient token usage at scale - flagging large files before they're read into context, estimating API costs before batch jobs, and keeping sessions within context-window limits.
+
+Supports text files, PDFs (both text-extractable and scanned), images, Excel spreadsheets, CSVs, and Word documents (including embedded images). Text tokenization uses OpenAI's [tiktoken](https://github.com/openai/tiktoken) library with the `o200k_base` encoding (GPT-4o family). Image token costs are calculated using the published formulas for OpenAI and Anthropic APIs.
 
 ## Supported file types
 
@@ -24,24 +28,24 @@ Install with `pipx install git+https://github.com/raffishquartan/tiktoken-tools.
 
 ## Installation
 
-### Via pipx (recommended)
+### Full install with Claude Code integration (recommended)
 
-```bash
-pipx install git+https://github.com/raffishquartan/tiktoken-tools.git
-```
-
-### Via pip
-
-```bash
-pip install git+https://github.com/raffishquartan/tiktoken-tools.git
-```
-
-### From source
+Clone the repo and run the installer. This installs the CLI tools, symlinks the Claude Code skills into `~/.claude/skills/`, and adds a token-awareness section to `~/.claude/CLAUDE.md`:
 
 ```bash
 git clone https://github.com/raffishquartan/tiktoken-tools.git
 cd tiktoken-tools
-pip install -e ".[dev]"
+./install-everything.sh
+```
+
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+### CLI only
+
+If you only want the command-line tools without the Claude Code skills:
+
+```bash
+uv tool install git+https://github.com/raffishquartan/tiktoken-tools.git
 ```
 
 ## Usage
@@ -114,6 +118,12 @@ Low detail: flat 85 tokens.
 1. Scale so neither dimension exceeds 1568px (downscale only)
 2. `tokens = ceil(width * height / 750)`
 
+## A note on Anthropic token counts
+
+Anthropic's Claude models use a custom BPE tokenizer that is not publicly documented. tiktoken uses OpenAI's `o200k_base` encoding, which differs from Claude's tokenizer. In practice the counts are directionally accurate - differences for English prose are typically small (within a few percent) - but can be more pronounced for code, non-English text, or content heavy with special characters.
+
+Treat tiktoken counts as planning estimates ("will this fit in my context window?", "roughly how much will this batch cost?") rather than exact billing figures. The Anthropic API returns authoritative `input_tokens` counts in every response; use those for precise accounting.
+
 ## PDF classification
 
 The generic `count-tokens` command auto-detects whether a PDF contains extractable text or is scanned/image-based. If the average extracted text per page is less than 50 characters, it's treated as an image PDF and pages are rendered at 150 DPI for token counting.
@@ -123,46 +133,36 @@ The generic `count-tokens` command auto-detects whether a PDF contains extractab
 ```bash
 git clone https://github.com/raffishquartan/tiktoken-tools.git
 cd tiktoken-tools
-python -m venv venv
-source venv/bin/activate
-pip install -e ".[dev]"
+uv pip install -e ".[dev]"
 pytest
 ```
 
 ## Claude Code integration
 
-tiktoken-tools includes Claude Code skills that let Claude proactively monitor and manage token usage during sessions. These tools are designed for both manual CLI use and agentic use by Claude Code.
+tiktoken-tools includes four Claude Code skills that let Claude proactively monitor and manage token usage during sessions:
 
-### End-to-end setup
+| Skill | Purpose |
+|-------|---------|
+| `count-file-tokens` | Count tokens in any file before reading it into context |
+| `estimate-session-tokens` | Estimate how many tokens the current session has consumed |
+| `estimate-api-cost` | Estimate the cost of API calls given a token count |
+| `check-token-fit-for-session` | Check whether a set of files will fit in the remaining context |
 
-```bash
-# 1. Clone and install the CLI tools
-git clone https://github.com/raffishquartan/tiktoken-tools.git
-cd tiktoken-tools
-pipx install .
+The easiest way to install them is `./install-everything.sh` (see Installation above). The skills are symlinked, so pulling repo updates automatically updates the installed skills.
 
-# 2. Install the Claude Code skills
-cp -r claude-skills/skill-definitions/count-tokens ~/.claude/skills/
-cp -r claude-skills/skill-definitions/estimate-session-tokens ~/.claude/skills/
-cp -r claude-skills/skill-definitions/estimate-api-cost ~/.claude/skills/
-cp -r claude-skills/skill-definitions/token-budget ~/.claude/skills/
-
-# 3. Add token awareness to your CLAUDE.md
-```
-
-Add this paragraph to your `~/.claude/CLAUDE.md`, then sync to your claude-code-skills repository if you maintain one:
+To configure Claude to use the skills proactively, add this to your `~/.claude/CLAUDE.md` (the installer does this for you):
 
 ```markdown
 # Token awareness
 
-Use the tiktoken-tools skills (count-tokens, estimate-session-tokens, estimate-api-cost,
-token-budget) proactively to monitor and manage token usage. Before reading large files,
-check their token count with /count-tokens. When the session has been running for a while,
-use /estimate-session-tokens to check context usage and warn if approaching limits. When
-the user is planning API calls or batch processing, use /estimate-api-cost and /token-budget
-to help them understand costs and capacity. Always present token counts concisely and suggest
-ways to reduce token usage when files are large (e.g. converting xlsx to CSV, using low-detail
-mode for images, extracting relevant pages from PDFs).
+Use the tiktoken-tools skills (count-file-tokens, estimate-session-tokens, estimate-api-cost,
+check-token-fit-for-session) proactively to monitor and manage token usage. Before reading large
+files, check their token count with /count-file-tokens. When the session has been running for a
+while, use /estimate-session-tokens to check context usage and warn if approaching limits. When
+the user is planning API calls or batch processing, use /estimate-api-cost and
+/check-token-fit-for-session to help them understand costs and capacity. Always present token
+counts concisely and suggest ways to reduce token usage when files are large (e.g. converting
+xlsx to CSV, using low-detail mode for images, extracting relevant pages from PDFs).
 ```
 
 For full skill installation details, see [claude-skills/README.md](claude-skills/README.md).
