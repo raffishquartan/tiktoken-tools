@@ -1,5 +1,4 @@
-# Copyright (c) 2025-2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2025-2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import csv
@@ -7,7 +6,6 @@ import pathlib
 import sys
 
 from .encoding import get_encoder, DEFAULT_MODEL
-
 
 def extract_text(path: pathlib.Path):
     """Extract text from PDF, trying PyMuPDF first then pypdf."""
@@ -37,7 +35,6 @@ def extract_text(path: pathlib.Path):
     except Exception as e:
         print(f"Error: cannot extract text from '{path}': {e}", file=sys.stderr)
         sys.exit(1)
-
 
 def count_pdf_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     """Count tokens in a text-based PDF."""
@@ -77,7 +74,6 @@ def count_pdf_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
         "source": filepath,
     }
 
-
 def classify_pages(filepath: str, chars_per_page_threshold: int = 50) -> list:
     """Classify each page as 'text' or 'image' based on extractable text."""
     pages = extract_text(pathlib.Path(filepath))
@@ -87,7 +83,6 @@ def classify_pages(filepath: str, chars_per_page_threshold: int = 50) -> list:
         {"page": i + 1, "method": "text" if len(p) >= chars_per_page_threshold else "image"}
         for i, p in enumerate(pages)
     ]
-
 
 def count_mixed_pdf_tokens(filepath: str, model: str = DEFAULT_MODEL,
                            provider: str = None, detail: str = "high",
@@ -151,7 +146,6 @@ def count_mixed_pdf_tokens(filepath: str, model: str = DEFAULT_MODEL,
         "source": filepath,
     }
 
-
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a PDF file.")
     ap.add_argument("--file", "-f", required=True, help="Path to PDF file")
@@ -195,7 +189,6 @@ def main():
         except OSError as e:
             print(f"Error: cannot write CSV '{out}': {e}", file=sys.stderr)
             sys.exit(1)
-
 
 if __name__ == "__main__":
     main()

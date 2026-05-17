@@ -1,10 +1,8 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import tiktoken
 
 DEFAULT_MODEL = "gpt-4o-mini"
-
 
 def get_encoder(model: str = DEFAULT_MODEL):
     """Get a tiktoken encoder for the given model, falling back to o200k_base."""

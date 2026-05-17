@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2025-2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2025-2026 raffishquartan. Licensed under the MIT License.
 
 import sys
 import os

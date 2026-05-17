@@ -1,7 +1,7 @@
-# Copyright (c) 2025-2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2025-2026 raffishquartan. Licensed under the MIT License.
 
 venv/
+.venv/
 __pycache__/
 *.pyc
 *.egg-info/
@@ -9,3 +9,4 @@ build/
 dist/
 .pytest_cache/
 *.egg
+cc-sessions/

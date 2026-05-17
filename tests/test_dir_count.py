@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import os
 import sys
@@ -7,7 +6,6 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 sys.path.insert(0, os.path.dirname(__file__))
 from conftest import FIXTURES
-
 
 def test_count_tokens_in_dir_returns_list_of_dicts():
     """count_tokens_in_dir returns a list of dicts with filepath and tokens keys."""
@@ -21,7 +19,6 @@ def test_count_tokens_in_dir_returns_list_of_dicts():
         assert isinstance(entry["tokens"], int)
         assert entry["tokens"] > 0
 
-
 def test_count_tokens_in_dir_paths_are_relative():
     """Filepaths should be relative to the directory passed in, not absolute."""
     from tiktoken_tools.dispatcher import count_tokens_in_dir
@@ -31,7 +28,6 @@ def test_count_tokens_in_dir_paths_are_relative():
             f"Expected relative path, got: {entry['filepath']}")
         # Should not start with the fixtures directory
         assert not entry["filepath"].startswith(FIXTURES)
-
 
 def test_count_tokens_in_dir_includes_known_fixtures():
     """Known fixture files should appear in the results."""
@@ -45,18 +41,15 @@ def test_count_tokens_in_dir_includes_known_fixtures():
     assert "sample.xlsx" in filepaths
     assert "sample.docx" in filepaths
 
-
 def test_extract_token_count_prefers_total_tokens():
     """_extract_token_count should prefer total_tokens over tokens."""
     from tiktoken_tools.dispatcher import _extract_token_count
     assert _extract_token_count({"total_tokens": 100, "tokens": 50}) == 100
 
-
 def test_extract_token_count_falls_back_to_tokens():
     """_extract_token_count should fall back to tokens if total_tokens absent."""
     from tiktoken_tools.dispatcher import _extract_token_count
     assert _extract_token_count({"tokens": 42}) == 42
-
 
 def test_main_outputs_csv_for_directory(capsys, monkeypatch):
     """When --file points to a directory, main() should output CSV to stdout."""
@@ -77,7 +70,6 @@ def test_main_outputs_csv_for_directory(capsys, monkeypatch):
         assert len(row) == 2
         assert int(row[1]) > 0
 
-
 def test_main_csv_contains_known_files(capsys, monkeypatch):
     """CSV output from main() should include known fixture files."""
     import csv
@@ -93,13 +85,11 @@ def test_main_csv_contains_known_files(capsys, monkeypatch):
     assert "sample.csv" in filepaths
     assert "sample.png" in filepaths
 
-
 def test_count_tokens_in_dir_empty_directory(tmp_path):
     """An empty directory should return an empty list."""
     from tiktoken_tools.dispatcher import count_tokens_in_dir
     results = count_tokens_in_dir(str(tmp_path))
     assert results == []
-
 
 def test_main_csv_empty_directory(capsys, monkeypatch, tmp_path):
     """CSV output for an empty directory should have header only."""
@@ -113,7 +103,6 @@ def test_main_csv_empty_directory(capsys, monkeypatch, tmp_path):
     rows = list(reader)
     assert rows == [["filepath", "tokens"]]
 
-
 def test_count_tokens_in_dir_walks_subdirectories(tmp_path):
     """Files in subdirectories should be included with relative paths."""
     from tiktoken_tools.dispatcher import count_tokens_in_dir
@@ -125,7 +114,6 @@ def test_count_tokens_in_dir_walks_subdirectories(tmp_path):
     filepaths = {entry["filepath"] for entry in results}
     assert "top.txt" in filepaths
     assert os.path.join("sub", "nested.txt") in filepaths
-
 
 def test_count_tokens_in_dir_skips_unreadable_files(tmp_path):
     """Files that cannot be processed should be silently skipped."""
@@ -140,7 +128,6 @@ def test_count_tokens_in_dir_skips_unreadable_files(tmp_path):
     # but the function should not raise
     assert len(results) >= 1
 
-
 def test_main_nonexistent_path_exits(monkeypatch):
     """main() should exit with error for a nonexistent path."""
     import pytest
@@ -149,7 +136,6 @@ def test_main_nonexistent_path_exits(monkeypatch):
     with pytest.raises(SystemExit) as exc_info:
         main()
     assert exc_info.value.code == 1
-
 
 def test_main_still_works_for_single_file(capsys, monkeypatch):
     """Existing single-file behavior should be unchanged."""
@@ -162,7 +148,6 @@ def test_main_still_works_for_single_file(capsys, monkeypatch):
     assert "Type: text" in captured.out
     assert "tokens" in captured.out.lower()
 
-
 def test_dir_counts_match_individual_file_counts():
     """Token counts from dir walker should match calling count_tokens on each file."""
     from tiktoken_tools.dispatcher import count_tokens, count_tokens_in_dir, _extract_token_count
@@ -173,7 +158,6 @@ def test_dir_counts_match_individual_file_counts():
         expected = _extract_token_count(individual)
         assert entry["tokens"] == expected, (
             f"Mismatch for {entry['filepath']}: dir={entry['tokens']} vs individual={expected}")
-
 
 def test_cli_script_directory_e2e():
     """count-tokens.py should output CSV when given a directory via CLI."""
@@ -190,7 +174,6 @@ def test_cli_script_directory_e2e():
     # Check a known file appears
     filepaths = {line.split(",")[0] for line in lines[1:]}
     assert "sample.txt" in filepaths
-
 
 def test_cli_script_single_file_still_works():
     """count-tokens.py should still work for a single file."""

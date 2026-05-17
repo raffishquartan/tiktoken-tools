@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import csv
@@ -8,7 +7,6 @@ import sys
 
 from .encoding import get_encoder, DEFAULT_MODEL
 
-
 def sheet_to_text(ws) -> str:
     """Convert a worksheet to CSV-like text representation."""
     output = io.StringIO()
@@ -16,7 +14,6 @@ def sheet_to_text(ws) -> str:
     for row in ws.iter_rows(values_only=True):
         writer.writerow([str(cell) if cell is not None else "" for cell in row])
     return output.getvalue()
-
 
 def count_xlsx_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     """Count tokens in an xlsx file by converting sheets to CSV text."""
@@ -41,7 +38,6 @@ def count_xlsx_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     wb.close()
     return {"total_tokens": total_tokens, "sheets": sheets, "source": filepath}
 
-
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in an xlsx file.")
     ap.add_argument("--file", "-f", required=True, help="Path to xlsx file")
@@ -54,7 +50,6 @@ def main():
     for s in result["sheets"]:
         print(f"  Sheet '{s['name']}': {s['tokens']} tokens "
               f"({s['rows']} rows x {s['cols']} cols)")
-
 
 if __name__ == "__main__":
     main()

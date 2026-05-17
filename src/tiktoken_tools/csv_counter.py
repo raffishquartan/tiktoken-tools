@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import csv
@@ -7,7 +6,6 @@ import sys
 
 from .encoding import get_encoder, DEFAULT_MODEL
 from .text import count_text_tokens
-
 
 def count_csv_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     """Count tokens in a CSV file with CSV-specific stats."""
@@ -31,7 +29,6 @@ def count_csv_tokens(filepath: str, model: str = DEFAULT_MODEL) -> dict:
     result["source"] = filepath
     return result
 
-
 def main():
     ap = argparse.ArgumentParser(description="Count tokens in a CSV file.")
     ap.add_argument("--file", "-f", required=True, help="Path to CSV file")
@@ -45,7 +42,6 @@ def main():
     print(f"Columns: {result['cols']}")
     print(f"Characters: {result['chars']}")
     print(f"Words: {result['words']}")
-
 
 if __name__ == "__main__":
     main()

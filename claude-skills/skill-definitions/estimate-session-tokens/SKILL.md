@@ -5,8 +5,7 @@ description: |
 ---
 
 <!--
-Copyright (c) 2026 raffishquartan. All rights reserved.
-Licensed for personal use only.
+Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 -->
 
 # estimate-session-tokens
@@ -64,4 +63,4 @@ Note: Actual usage includes system prompts, tool results, and overhead not visib
 
 ## Related skills
 
-count-tokens, estimate-api-cost, token-budget
+count-file-tokens, estimate-api-cost, check-token-fit-for-session

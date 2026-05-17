@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import csv
@@ -25,12 +24,10 @@ EXTENSION_MAP = {
     ".docx": "docx",
 }
 
-
 def detect_file_type(filepath: str) -> str:
     """Detect file type from extension."""
     ext = os.path.splitext(filepath)[1].lower()
     return EXTENSION_MAP.get(ext, "text")
-
 
 def count_tokens(filepath: str, model: str = DEFAULT_MODEL,
                  provider: str = None, detail: str = "high") -> dict:
@@ -61,7 +58,6 @@ def count_tokens(filepath: str, model: str = DEFAULT_MODEL,
         from .text import count_text_file_tokens
         return count_text_file_tokens(filepath, model)
 
-
 def _extract_token_count(result: dict) -> int:
     """Extract the token count from a count_tokens result dict.
 
@@ -71,7 +67,6 @@ def _extract_token_count(result: dict) -> int:
     if "total_tokens" in result:
         return result["total_tokens"]
     return result["tokens"]
-
 
 def count_tokens_in_dir(directory: str, model: str = DEFAULT_MODEL,
                         provider: str = None, detail: str = "high") -> list:
@@ -93,7 +88,6 @@ def count_tokens_in_dir(directory: str, model: str = DEFAULT_MODEL,
             except Exception:
                 pass
     return results
-
 
 _DISPLAY_NAMES = {
     "tokens": "Tokens",
@@ -119,7 +113,6 @@ _DISPLAY_NAMES = {
     "anthropic_tokens": "Anthropic tokens",
 }
 
-
 def _print_result(result: dict):
     """Print a count_tokens result dict with human-readable key names."""
     for key, value in result.items():
@@ -129,7 +122,6 @@ def _print_result(result: dict):
             continue
         label = _DISPLAY_NAMES.get(key, key)
         print(f"{label}: {value}")
-
 
 def main():
     ap = argparse.ArgumentParser(
@@ -177,7 +169,6 @@ def main():
     print(f"File: {args.file}")
     print(f"Type: {file_type}")
     _print_result(result)
-
 
 if __name__ == "__main__":
     main()

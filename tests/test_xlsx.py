@@ -1,5 +1,4 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import os
 import sys
@@ -8,7 +7,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 sys.path.insert(0, os.path.dirname(__file__))
 from conftest import FIXTURES
 
-
 def test_count_xlsx_tokens():
     from tiktoken_tools.xlsx import count_xlsx_tokens
     xlsx = os.path.join(FIXTURES, "sample.xlsx")
@@ -16,7 +14,6 @@ def test_count_xlsx_tokens():
     assert "total_tokens" in result
     assert "sheets" in result
     assert result["total_tokens"] > 0
-
 
 def test_xlsx_per_sheet_stats():
     from tiktoken_tools.xlsx import count_xlsx_tokens
@@ -28,7 +25,6 @@ def test_xlsx_per_sheet_stats():
     assert sheet["rows"] == 3
     assert sheet["cols"] == 3
     assert sheet["tokens"] > 0
-
 
 def test_xlsx_csv_representation():
     """The text representation should contain the cell data."""

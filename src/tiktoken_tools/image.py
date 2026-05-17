@@ -1,10 +1,8 @@
-# Copyright (c) 2026 raffishquartan. All rights reserved.
-# Licensed for personal use only.
+# Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 
 import argparse
 import math
 import sys
-
 
 def openai_image_tokens(width: int, height: int, detail: str = "high") -> int:
     """Calculate OpenAI image token cost."""
@@ -28,7 +26,6 @@ def openai_image_tokens(width: int, height: int, detail: str = "high") -> int:
     tiles = math.ceil(w / 512) * math.ceil(h / 512)
     return tiles * 170 + 85
 
-
 def anthropic_image_tokens(width: int, height: int) -> int:
     """Calculate Anthropic/Claude image token cost."""
     w, h = width, height
@@ -40,7 +37,6 @@ def anthropic_image_tokens(width: int, height: int) -> int:
         h = int(h * scale)
 
     return math.ceil((w * h) / 750)
-
 
 def image_tokens(width: int, height: int, provider: str = None,
                  detail: str = "high") -> dict:
@@ -67,7 +63,6 @@ def image_tokens(width: int, height: int, provider: str = None,
         "height": height,
     }
 
-
 def image_file_tokens(filepath: str, provider: str = None,
                       detail: str = "high") -> dict:
     """Read image file dimensions and calculate tokens."""
@@ -77,7 +72,6 @@ def image_file_tokens(filepath: str, provider: str = None,
     result = image_tokens(width, height, provider=provider, detail=detail)
     result["source"] = filepath
     return result
-
 
 def main():
     ap = argparse.ArgumentParser(description="Count tokens for an image file.")
@@ -95,7 +89,6 @@ def main():
     print(f"Tokens: {result['tokens']}")
     print(f"  OpenAI ({args.detail} detail): {result['openai_tokens']}")
     print(f"  Anthropic: {result['anthropic_tokens']}")
-
 
 if __name__ == "__main__":
     main()

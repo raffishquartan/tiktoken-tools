@@ -5,8 +5,7 @@ description: |
 ---
 
 <!--
-Copyright (c) 2026 raffishquartan. All rights reserved.
-Licensed for personal use only.
+Copyright (c) 2026 raffishquartan. Licensed under the MIT License.
 -->
 
 # estimate-api-cost
@@ -65,4 +64,4 @@ Batch API pricing is ~50% cheaper. Prompt caching reduces repeated prefix costs.
 
 ## Related skills
 
-count-tokens, estimate-session-tokens, token-budget
+count-file-tokens, estimate-session-tokens, check-token-fit-for-session
