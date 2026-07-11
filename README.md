@@ -42,7 +42,15 @@ Requires [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ### CLI only
 
-If you only want the command-line tools without the Claude Code skills:
+If you only want the command-line tools without the Claude Code skills, install from PyPI:
+
+```bash
+uv tool install tiktoken-tools
+# or
+pip install tiktoken-tools
+```
+
+To install the latest unreleased code straight from GitHub instead:
 
 ```bash
 uv tool install git+https://github.com/raffishquartan/tiktoken-tools.git
